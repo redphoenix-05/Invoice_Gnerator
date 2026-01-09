@@ -72,21 +72,21 @@ billing-app/
 
 ### Installation
 
-1. **Clone or navigate to the project directory:**
+1. **Clone or navigate to the your desired directory:**
 ```bash
-cd "e:\Programming\AlgoOasis\Billing Website\billing-app"
+cd "..."
 ```
 
 2. **Install Backend Dependencies:**
 ```bash
 cd backend
-npm install
+npm i
 ```
 
 3. **Install Frontend Dependencies:**
 ```bash
 cd ../frontend
-npm install
+npm i
 ```
 
 ### Running the Application
@@ -96,7 +96,7 @@ You need to run both backend and frontend servers:
 #### Terminal 1 - Backend Server
 ```bash
 cd backend
-npm start
+npm run dev
 ```
 Backend runs on: `http://localhost:5000`
 
