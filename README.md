@@ -81,7 +81,7 @@ The application will automatically open on `http://localhost:3000`
 
 #### Option 2: Manual Setup
 
-1. **Clone or navigate to the project directory:**
+1. **Clone or navigate to the your desired directory:**
 ```bash
 cd "..."
 ```
