@@ -1,65 +1,57 @@
-# Billing & Invoice Generator
+# algoOasis Billing & Invoice Generator
 
-A full-stack MERN-style web application for creating and generating professional billing invoices with PDF export. Built with React, Node.js, Express, and Puppeteer.
+A modern, frontend-only web application for creating and generating professional billing invoices with client-side PDF export. Built with React, Vite, and Tailwind CSS.
 
 ## 🎯 Features
 
-- ✨ Modern, clean user interface
-- 📝 Dynamic invoice creation form
+- ✨ Modern, clean user interface with Tailwind CSS
+- 📝 Dynamic invoice creation form with validation
 - 🧮 Automatic calculations (30-30-40 payment split)
 - 👀 Real-time invoice preview
-- 📄 Professional A4 PDF generation
-- 💼 No database - all in-memory processing
+- 📄 Professional A4 PDF generation (client-side)
+- 💼 No backend required - fully client-side
 - 🚀 Fast and lightweight
 - 📱 Responsive design
+- 🏢 Configurable company information
+- 🎨 Professional invoice layout with logo support
 
 ## 🛠️ Tech Stack
 
-### Frontend
 - React 18
-- Vite (build tool)
+- Vite (build tool & dev server)
 - Tailwind CSS
 - React Router DOM
-- Axios
-
-### Backend
-- Node.js
-- Express.js
-- Puppeteer (PDF generation)
-- CORS enabled
+- jsPDF (client-side PDF generation)
+- html2canvas (HTML to canvas conversion)
 
 ## 📁 Project Structure
 
 ```
-billing-app/
-├── backend/
-│   ├── routes/
-│   │   └── invoiceRoutes.js
-│   ├── controllers/
-│   │   └── invoiceController.js
-│   ├── utils/
-│   │   ├── helpers.js
-│   │   └── invoiceTemplate.js
-│   ├── server.js
-│   ├── package.json
-│   └── README.md
+algoOasis_Billing_app/
 ├── frontend/
 │   ├── src/
 │   │   ├── components/
-│   │   │   └── InvoiceItems.jsx
+│   │   │   └── InvoiceItems.jsx       # Dynamic items list component
 │   │   ├── pages/
-│   │   │   ├── InvoiceForm.jsx
-│   │   │   └── InvoicePreview.jsx
+│   │   │   ├── InvoiceForm.jsx        # Invoice creation form
+│   │   │   └── InvoicePreview.jsx     # Invoice preview & PDF export
 │   │   ├── services/
-│   │   │   └── api.js
-│   │   ├── App.jsx
-│   │   ├── main.jsx
-│   │   └── index.css
+│   │   │   └── api.js                 # PDF generation service
+│   │   ├── config/
+│   │   │   └── company.js             # Company info configuration
+│   │   ├── App.jsx                    # Main app component with routing
+│   │   ├── main.jsx                   # App entry point
+│   │   └── index.css                  # Global styles with Tailwind
+│   ├── public/
+│   │   └── images/                    # Company logo and images
 │   ├── index.html
 │   ├── package.json
 │   ├── vite.config.js
 │   ├── tailwind.config.js
+│   ├── postcss.config.js
 │   └── README.md
+├── install.ps1                        # Automated installation script
+├── start.ps1                          # Automated start script
 └── README.md
 ```
 
@@ -70,50 +62,54 @@ billing-app/
 - Node.js (v16 or higher)
 - npm or yarn
 
-### Installation
+### Quick Start (Windows)
+
+Use the provided PowerShell scripts for easy setup:
+
+#### Option 1: Automated Setup
+1. **Run the installation script:**
+```powershell
+.\install.ps1
+```
+
+2. **Start the application:**
+```powershell
+.\start.ps1
+```
+
+The application will automatically open on `http://localhost:3000`
+
+#### Option 2: Manual Setup
 
 1. **Clone or navigate to the project directory:**
 ```bash
-cd "e:\Programming\AlgoOasis\Billing Website\billing-app"
+cd "..."
 ```
 
-2. **Install Backend Dependencies:**
-```bash
-cd backend
-npm install
-```
-
-3. **Install Frontend Dependencies:**
-```bash
-cd ../frontend
-npm install
-```
-
-### Running the Application
-
-You need to run both backend and frontend servers:
-
-#### Terminal 1 - Backend Server
-```bash
-cd backend
-npm start
-```
-Backend runs on: `http://localhost:5000`
-
-#### Terminal 2 - Frontend Development Server
+2. **Install Dependencies:**
 ```bash
 cd frontend
+npm i
+```
+
+3. **Start Development Server:**
+```bash
 npm run dev
 ```
+
 Frontend runs on: `http://localhost:3000`
 
 Open your browser and navigate to `http://localhost:3000`
 
 ## 📋 How to Use
 
-### Step 1: Fill Company Information
-- Enter your company name, address, phone, and email
-- Required fields: Company Name and Email
+### Step 1: Configure Company Information
+Edit [frontend/src/config/company.js](frontend/src/config/company.js) to set your company details:
+- Company name
+- Address
+- Contact information (mobile, email, website)
+- Banking details
+- Logo path
 
 ### Step 2: Fill Client Information
 - Enter client name, company, position, address, phone, and email
@@ -146,7 +142,7 @@ Open your browser and navigate to `http://localhost:3000`
 
 ### Step 7: Download PDF
 - Click "Download PDF" button
-- Professional A4 format PDF downloads
+- Professional A4 format PDF downloads client-side
 - Filename: `invoice-{number}.pdf`
 
 ## 💰 Payment Split Logic
@@ -165,11 +161,12 @@ Final Payment = Total × 40%
 Generated invoices include:
 
 **Header:**
-- Company logo (initial letter circle)
+- Company logo (from public/images/)
 - "INVOICE" title
+- algoOasis branding
 
 **Information Section:**
-- Company details (left)
+- Company details (left) - from config/company.js
 - Client details (right)
 
 **Invoice Meta:**
@@ -184,8 +181,17 @@ Generated invoices include:
 
 **Totals:**
 - Subtotal
-- Payment breakdown (highlighted)
+- Payment breakdown (highlighted):
+  - Advance Payment (30%)
+  - Mid Development (30%)
+  - Final Payment (40%)
 - Total amount
+
+**Banking Information:**
+- Bank name
+- Account holder name
+- Account number
+- Branch details
 
 **Footer:**
 - Notes section
@@ -194,52 +200,77 @@ Generated invoices include:
 
 ## 🔧 Configuration
 
-### Backend Port
-Change in `backend/server.js`:
+### Company Information
+Edit [frontend/src/config/company.js](frontend/src/config/company.js):
 ```javascript
-const PORT = process.env.PORT || 5000;
+export const companyInfo = {
+  name: 'algoOasis',
+  address: {
+    street: 'Your Address',
+    city: 'Your City',
+  },
+  contact: {
+    mobile: '+880 XXXXXXXXXX',
+    email: 'your@email.com',
+    website: 'https://your-website.com',
+  },
+  banking: {
+    bankName: 'Your Bank',
+    accountName: 'Account Holder',
+    accountNo: 'XXXXXXXXXXXX',
+    branch: 'Branch Name',
+  },
+  logo: '/images/logo.png',
+};
 ```
 
 ### Frontend Port
-Change in `frontend/vite.config.js`:
+Change in [frontend/vite.config.js](frontend/vite.config.js):
 ```javascript
 server: {
   port: 3000
 }
 ```
 
-### API Proxy
-Configured in `frontend/vite.config.js`:
+### Payment Split Percentages
+Change in [frontend/src/pages/InvoiceForm.jsx](frontend/src/pages/InvoiceForm.jsx):
 ```javascript
-proxy: {
-  '/api': {
-    target: 'http://localhost:5000',
-    changeOrigin: true
-  }
-}
+advance: (subtotal * 0.30).toFixed(2),   // Change percentage here
+mid: (subtotal * 0.30).toFixed(2),       // Change percentage here
+final: (subtotal * 0.40).toFixed(2),     // Change percentage here
 ```
 
 ## 🎨 Customization
 
-### Invoice Template
-Modify `backend/utils/invoiceTemplate.js` to customize:
+### Invoice Styling
+Modify [frontend/src/pages/InvoicePreview.jsx](frontend/src/pages/InvoicePreview.jsx) to customize:
 - Colors and styling
 - Layout structure
 - Font sizes
-- Logo design
+- Section arrangement
 - Footer content
 
-### Payment Split Percentages
-Change in `backend/controllers/invoiceController.js`:
+### PDF Generation Settings
+Adjust in [frontend/src/services/api.js](frontend/src/services/api.js):
 ```javascript
-invoiceData.advance = subtotal * 0.30;  // Change percentage here
-invoiceData.mid = subtotal * 0.30;      // Change percentage here
-invoiceData.final = subtotal * 0.40;    // Change percentage here
+const canvas = await html2canvas(element, {
+  scale: 2,              // Quality (higher = better quality)
+  useCORS: true,
+  allowTaint: true,
+  backgroundColor: '#ffffff'
+});
+```
+
+### Company Logo
+1. Add your logo to `frontend/public/images/`
+2. Update the path in [frontend/src/config/company.js](frontend/src/config/company.js):
+```javascript
+logo: '/images/your-logo.png'
 ```
 
 ## 📦 Building for Production
 
-### Frontend Production Build
+### Production Build
 ```bash
 cd frontend
 npm run build
@@ -247,78 +278,88 @@ npm run build
 
 Builds to `frontend/dist/` directory.
 
-### Serve Production Build
+### Serve Production Build Locally
 ```bash
 npm run preview
 ```
 
-## 🔒 Security Notes
+### Deploy to Static Hosting
+The built files in `frontend/dist/` can be deployed to:
+- GitHub Pages
+- Netlify
+- Vercel
+- Any static file hosting service
 
-- No sensitive data is stored
-- All data processed in-memory only
-- CORS enabled for development
-- No authentication required (add if needed for production)
+No backend server required!
+
+## 🔒 Security & Privacy Notes
+
+- ✅ **No data transmission:** All processing happens in your browser
+- ✅ **No backend server:** Fully client-side application
+- ✅ **No data storage:** Invoice data is not saved or persisted
+- ✅ **Privacy-first:** Your data never leaves your computer
+- ✅ **Offline capable:** Once loaded, works without internet (for PDF generation)
 
 ## 🐛 Troubleshooting
 
-### Puppeteer Installation Issues
-```bash
-cd backend
-npm install puppeteer --unsafe-perm=true
-```
-
-### Port Already in Use
-Change the port numbers in configuration files or kill the process:
-```bash
-# Windows
-netstat -ano | findstr :5000
-taskkill /PID <PID> /F
-
-# Linux/Mac
-lsof -ti:5000 | xargs kill
-```
-
-### Backend Connection Error
-- Ensure backend is running on port 5000
-- Check proxy configuration in `vite.config.js`
-- Verify CORS is enabled in backend
-
 ### PDF Not Downloading
 - Check browser console for errors
-- Ensure Puppeteer is installed correctly
-- Verify backend API is responding
+- Ensure browser allows downloads
+- Try a different browser (Chrome/Edge recommended)
+- Check if pop-up blocker is interfering
 
-## 📝 API Documentation
-
-### POST /api/invoice/generate
-Generates a PDF invoice.
-
-**Request:**
-```json
-{
-  "companyInfo": { "name": "...", "email": "..." },
-  "clientInfo": { "name": "...", "email": "..." },
-  "items": [{ "description": "...", "quantity": 1, "unitPrice": 100 }],
-  "notes": "..."
-}
+### Port Already in Use
+Change the port number in [frontend/vite.config.js](frontend/vite.config.js) or kill the process:
+```powershell
+# Windows PowerShell
+Get-Process -Id (Get-NetTCPConnection -LocalPort 3000).OwningProcess | Stop-Process
 ```
 
-**Response:** PDF file (application/pdf)
+### Installation Issues
+```bash
+# Clear npm cache
+npm cache clean --force
 
-### GET /api/health
-Health check endpoint.
+# Delete node_modules and reinstall
+rm -rf node_modules
+npm install
+```
 
-**Response:**
-```json
-{
-  "status": "ok",
-  "message": "Server is running"
-}
+### PDF Quality Issues
+Adjust the scale parameter in [frontend/src/services/api.js](frontend/src/services/api.js):
+```javascript
+scale: 3  // Higher number = better quality (but slower generation)
+```
+
+## 📝 Technical Details
+
+### Client-Side PDF Generation
+The application uses two main libraries for PDF generation:
+1. **html2canvas** - Converts HTML invoice to canvas
+2. **jsPDF** - Creates PDF from canvas image
+
+This approach:
+- ✅ No server required
+- ✅ Works offline
+- ✅ Fast generation
+- ✅ Privacy-preserving (data stays local)
+- ⚠️ File size can be larger than server-rendered PDFs
+
+### Available Scripts
+
+```bash
+npm run dev         # Start development server
+npm run build       # Build for production
+npm run preview     # Preview production build
+npm run lint        # Run ESLint
 ```
 
 ## 🤝 Contributing
 
-This is a standalone project. Feel free to fork and modify for your needs.
+Contributions are welcome! Feel free to:
+- Report bugs
+- Suggest features
+- Submit pull requests
 
 ## 📄 License
 
@@ -327,28 +368,36 @@ This project is open-source and available for personal and commercial use.
 ## 🎯 Future Enhancements
 
 - [ ] Multiple currency support
-- [ ] Custom payment splits
-- [ ] Invoice templates library
-- [ ] Email sending functionality
-- [ ] Invoice history (with localStorage)
+- [ ] Custom payment splits (editable percentages)
+- [ ] Multiple invoice templates
+- [ ] LocalStorage for saving draft invoices
+- [ ] Email integration
 - [ ] Dark mode
-- [ ] Multi-language support
+- [ ] Multi-language support (i18n)
 - [ ] Tax calculations
 - [ ] Discount support
+- [ ] Recurring invoice templates
+- [ ] Export to Excel/CSV
+- [ ] Invoice history management
+- [ ] Custom branding per invoice
 
 ## 💡 Notes
 
-- **No Database:** All invoice data is processed in-memory and not persisted
-- **PDF Generation:** Uses Puppeteer to convert HTML to professional PDF
+- **No Backend:** Fully client-side application - no server needed
+- **PDF Generation:** Uses jsPDF + html2canvas for client-side PDF creation
 - **A4 Format:** All PDFs are generated in A4 paper size
-- **Payment Terms:** 30-30-40 split is hardcoded but easily customizable
+- **Payment Terms:** 30-30-40 split is configurable in code
+- **Privacy:** All data processing happens in your browser
+- **Company Info:** Configured via [frontend/src/config/company.js](frontend/src/config/company.js)
 
 ## 📞 Support
 
-For issues or questions, check:
-- Backend README: `backend/README.md`
-- Frontend README: `frontend/README.md`
+For detailed frontend documentation, check:
+- Frontend README: [frontend/README.md](frontend/README.md)
 
 ---
 
-**Built with ❤️ using React, Node.js, and Puppeteer**
+**Built with ❤️ by algoOasis using React, Vite, and Tailwind CSS**
+
+Website: [https://algo-oasis.com](https://algo-oasis.com)  
+Email: contact@algo-oasis.com
