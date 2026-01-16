@@ -140,17 +140,24 @@ function InvoicePreview() {
           <div className="flex justify-between items-start mb-10">
             {/* Company Info */}
             <div className="flex items-start gap-4">
-              <img 
-                src="/images/logo_algooasis.png" 
-                alt="algoOasis Logo" 
-                className="w-28 h-28 object-contain"/>
-              <div>
+              {invoiceData.companyLogo && (
                 <img 
-                  src="/images/company_name.png" 
-                  alt="algoOasis" 
-                  className="h-10 mb-3 object-contain"
-                  style={{ maxWidth: '200px' }}
+                  src={invoiceData.companyLogo} 
+                  alt="Company Logo" 
+                  className="w-28 h-28 object-contain"
                 />
+              )}
+              <div>
+                {invoiceData.companyNameImage ? (
+                  <img 
+                    src={invoiceData.companyNameImage} 
+                    alt={invoiceData.companyInfo.name} 
+                    className="h-10 mb-3 object-contain"
+                    style={{ maxWidth: '250px' }}
+                  />
+                ) : (
+                  <h1 className="text-3xl font-bold text-gray-900 mb-3">{invoiceData.companyInfo.name}</h1>
+                )}
                 <p className="text-base text-gray-800">{invoiceData.companyInfo.address}</p>
                 <p className="text-base text-gray-800">Mobile: {invoiceData.companyInfo.mobile}</p>
                 <p className="text-base text-gray-800">Email: {invoiceData.companyInfo.email}</p>
@@ -288,7 +295,7 @@ function InvoicePreview() {
 
           {/* Footer */}
           <div className="mt-16 pt-6 border-t border-gray-200 text-center">
-            <p className="text-gray-600 text-sm">Thank you for partnering with algoOasis.</p>
+            <p className="text-gray-600 text-sm">Thank you for partnering with {invoiceData.companyInfo.name}.</p>
             <p className="text-gray-500 text-sm mt-1">We value your continued trust and collaboration.</p>
           </div>
         </div>

@@ -7,34 +7,42 @@ function InvoiceForm() {
 
   // Company Information State
   const [companyInfo, setCompanyInfo] = useState({
-    name: 'algoOasis',
-    address: 'Khulna 9203, Bangladesh',
-    mobile: '+880 1571028432',
-    email: 'contact@algo-oasis.com',
-    website: 'https://algo-oasis.com'
+    name: '',
+    address: '',
+    mobile: '',
+    email: '',
+    website: ''
   });
+
+  // Logo State
+  const [companyLogo, setCompanyLogo] = useState(null);
+  const [logoPreview, setLogoPreview] = useState(null);
+  
+  // Company Name Image State
+  const [companyNameImage, setCompanyNameImage] = useState(null);
+  const [companyNamePreview, setCompanyNamePreview] = useState(null);
 
   // Invoice Metadata State
   const [invoiceInfo, setInvoiceInfo] = useState({
-    invoiceNo: '2026001',
+    invoiceNo: '',
     date: new Date().toISOString().split('T')[0],
     dueDate: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0]
   });
 
   // Client Information State
   const [clientInfo, setClientInfo] = useState({
-    name: 'HB-Jamil Group of Industries',
-    company: 'Jamil Corporation',
-    phone: '+880 1775400370',
-    address: 'House #26, Road #28, Block K, Banani, Dhaka 1213, Bangladesh'
+    name: '',
+    company: '',
+    phone: '',
+    address: ''
   });
 
   // Bank Information State
   const [bankInfo, setBankInfo] = useState({
-    bankName: 'Dutch Bangla Bank',
-    accountName: 'Md. Nayeem',
-    accountNo: '3281570006110',
-    branch: 'Bandar Branch, Narayanganj'
+    bankName: '',
+    accountName: '',
+    accountNo: '',
+    branch: ''
   });
 
   // Invoice Items State
@@ -52,6 +60,56 @@ function InvoiceForm() {
 
   // Notes State
   const [notes, setNotes] = useState('');
+
+  // Handle logo upload
+  const handleLogoUpload = (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      if (!file.type.startsWith('image/')) {
+        alert('Please upload an image file');
+        return;
+      }
+      
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        const base64String = event.target.result;
+        setCompanyLogo(base64String);
+        setLogoPreview(base64String);
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
+  // Remove logo
+  const removeLogo = () => {
+    setCompanyLogo(null);
+    setLogoPreview(null);
+  };
+
+  // Handle company name image upload
+  const handleCompanyNameImageUpload = (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      if (!file.type.startsWith('image/')) {
+        alert('Please upload an image file');
+        return;
+      }
+      
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        const base64String = event.target.result;
+        setCompanyNameImage(base64String);
+        setCompanyNamePreview(base64String);
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
+  // Remove company name image
+  const removeCompanyNameImage = () => {
+    setCompanyNameImage(null);
+    setCompanyNamePreview(null);
+  };
 
   // Calculate totals
   const calculateTotals = () => {
@@ -114,6 +172,8 @@ function InvoiceForm() {
     // Prepare invoice data
     const invoiceData = {
       companyInfo,
+      companyLogo,
+      companyNameImage,
       invoiceInfo,
       clientInfo,
       bankInfo,
@@ -153,35 +213,120 @@ function InvoiceForm() {
               Company Information
             </h2>
             
-            {/* Logo and Company Name Preview */}
+            {/* Logo Upload */}
             <div className="mb-6 p-4 bg-gray-50 rounded-lg border border-gray-200">
-              <div className="flex items-center gap-4 mb-3">
-                <img 
-                  src="/images/logo_algooasis.png" 
-                  alt="algoOasis Logo" 
-                  className="w-16 h-16 object-contain"
-                />
-                <img 
-                  src="/images/company_name.png" 
-                  alt="algoOasis" 
-                  className="h-8 object-contain"
-                />
-              </div>
-              <p className="text-xs text-gray-500 italic">Company logo and name (fixed)</p>
+              <label className="block text-sm font-medium text-gray-700 mb-3">
+                Company Logo (Optional)
+              </label>
+              {logoPreview ? (
+                <div className="flex items-start gap-4">
+                  <img 
+                    src={logoPreview} 
+                    alt="Company Logo Preview" 
+                    className="w-24 h-24 object-contain border-2 border-gray-300 rounded-lg bg-white p-2"
+                  />
+                  <div className="flex flex-col gap-2">
+                    <button
+                      type="button"
+                      onClick={removeLogo}
+                      className="px-4 py-2 bg-red-500 text-white text-sm rounded-lg hover:bg-red-600 transition"
+                    >
+                      Remove Logo
+                    </button>
+                    <label className="px-4 py-2 bg-blue-500 text-white text-sm rounded-lg hover:bg-blue-600 transition cursor-pointer text-center">
+                      Change Logo
+                      <input
+                        type="file"
+                        accept="image/*"
+                        onChange={handleLogoUpload}
+                        className="hidden"
+                      />
+                    </label>
+                  </div>
+                </div>
+              ) : (
+                <label className="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed border-gray-300 rounded-lg cursor-pointer hover:border-blue-500 hover:bg-blue-50 transition">
+                  <div className="flex flex-col items-center justify-center pt-5 pb-6">
+                    <svg className="w-10 h-10 mb-2 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                    </svg>
+                    <p className="text-sm text-gray-500">Click to upload company logo</p>
+                    <p className="text-xs text-gray-400 mt-1">PNG, JPG, GIF up to 10MB</p>
+                  </div>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    onChange={handleLogoUpload}
+                    className="hidden"
+                  />
+                </label>
+              )}
+            </div>
+
+            {/* Company Name Image Upload */}
+            <div className="mb-6 p-4 bg-gray-50 rounded-lg border border-gray-200">
+              <label className="block text-sm font-medium text-gray-700 mb-3">
+                Company Name Image (Optional)
+              </label>
+              <p className="text-xs text-gray-500 mb-3">Upload a stylized company name image instead of plain text</p>
+              {companyNamePreview ? (
+                <div className="flex items-start gap-4">
+                  <img 
+                    src={companyNamePreview} 
+                    alt="Company Name Preview" 
+                    className="h-16 object-contain border-2 border-gray-300 rounded-lg bg-white p-2"
+                    style={{ maxWidth: '300px' }}
+                  />
+                  <div className="flex flex-col gap-2">
+                    <button
+                      type="button"
+                      onClick={removeCompanyNameImage}
+                      className="px-4 py-2 bg-red-500 text-white text-sm rounded-lg hover:bg-red-600 transition"
+                    >
+                      Remove Image
+                    </button>
+                    <label className="px-4 py-2 bg-blue-500 text-white text-sm rounded-lg hover:bg-blue-600 transition cursor-pointer text-center">
+                      Change Image
+                      <input
+                        type="file"
+                        accept="image/*"
+                        onChange={handleCompanyNameImageUpload}
+                        className="hidden"
+                      />
+                    </label>
+                  </div>
+                </div>
+              ) : (
+                <label className="flex flex-col items-center justify-center w-full h-28 border-2 border-dashed border-gray-300 rounded-lg cursor-pointer hover:border-blue-500 hover:bg-blue-50 transition">
+                  <div className="flex flex-col items-center justify-center pt-5 pb-6">
+                    <svg className="w-8 h-8 mb-2 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                    </svg>
+                    <p className="text-sm text-gray-500">Click to upload company name image</p>
+                    <p className="text-xs text-gray-400 mt-1">PNG, JPG, GIF (transparent background recommended)</p>
+                  </div>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    onChange={handleCompanyNameImageUpload}
+                    className="hidden"
+                  />
+                </label>
+              )}
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Address <span className="text-red-500">*</span>
+                  Company Name <span className="text-red-500">*</span>
                 </label>
                 <input
                   type="text"
                   required
-                  value={companyInfo.address}
-                  onChange={(e) => setCompanyInfo({ ...companyInfo, address: e.target.value })}
+                  value={companyInfo.name}
+                  onChange={(e) => setCompanyInfo({ ...companyInfo, name: e.target.value })}
                   className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                  placeholder="Khulna 9203, Bangladesh"
+                  placeholder="ACME Corporation"
                 />
               </div>
               <div>
@@ -194,7 +339,20 @@ function InvoiceForm() {
                   value={companyInfo.mobile}
                   onChange={(e) => setCompanyInfo({ ...companyInfo, mobile: e.target.value })}
                   className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                  placeholder="+880 1571028432"
+                  placeholder="+1 234 567 8900"
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-2">
+                  Address <span className="text-red-500">*</span>
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={companyInfo.address}
+                  onChange={(e) => setCompanyInfo({ ...companyInfo, address: e.target.value })}
+                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  placeholder="123 Business St, New York, NY 10001"
                 />
               </div>
               <div>
@@ -207,7 +365,7 @@ function InvoiceForm() {
                   value={companyInfo.email}
                   onChange={(e) => setCompanyInfo({ ...companyInfo, email: e.target.value })}
                   className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                  placeholder="contact@algo-oasis.com"
+                  placeholder="contact@acmecorp.com"
                 />
               </div>
               <div>
@@ -219,7 +377,7 @@ function InvoiceForm() {
                   value={companyInfo.website}
                   onChange={(e) => setCompanyInfo({ ...companyInfo, website: e.target.value })}
                   className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                  placeholder="https://algo-oasis.com"
+                  placeholder="https://www.acmecorp.com"
                 />
               </div>
             </div>
@@ -242,7 +400,7 @@ function InvoiceForm() {
                   value={invoiceInfo.invoiceNo}
                   onChange={(e) => setInvoiceInfo({ ...invoiceInfo, invoiceNo: e.target.value })}
                   className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                  placeholder="2026001"
+                  placeholder="INV-001"
                 />
               </div>
               <div>
@@ -289,7 +447,7 @@ function InvoiceForm() {
                   value={clientInfo.name}
                   onChange={(e) => setClientInfo({ ...clientInfo, name: e.target.value })}
                   className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                  placeholder="HB-Jamil Group of Industries"
+                  placeholder="John Doe"
                 />
               </div>
               <div>
@@ -301,7 +459,7 @@ function InvoiceForm() {
                   value={clientInfo.company}
                   onChange={(e) => setClientInfo({ ...clientInfo, company: e.target.value })}
                   className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                  placeholder="Company Name (Optional)"
+                  placeholder="Doe Enterprises Inc."
                 />
               </div>
               <div>
@@ -314,7 +472,7 @@ function InvoiceForm() {
                   value={clientInfo.phone}
                   onChange={(e) => setClientInfo({ ...clientInfo, phone: e.target.value })}
                   className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                  placeholder="+880 1775400370"
+                  placeholder="+1 234 567 8900"
                 />
               </div>
               <div className="md:col-span-2">
@@ -327,7 +485,7 @@ function InvoiceForm() {
                   value={clientInfo.address}
                   onChange={(e) => setClientInfo({ ...clientInfo, address: e.target.value })}
                   className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                  placeholder="House #26, Road #28, Block K, Banani, Dhaka 1213, Bangladesh"
+                  placeholder="456 Client Ave, Los Angeles, CA 90001"
                 />
               </div>
             </div>
@@ -350,7 +508,7 @@ function InvoiceForm() {
                   value={bankInfo.bankName}
                   onChange={(e) => setBankInfo({ ...bankInfo, bankName: e.target.value })}
                   className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                  placeholder="Dutch Bangla Bank"
+                  placeholder="First National Bank"
                 />
               </div>
               <div>
@@ -363,7 +521,7 @@ function InvoiceForm() {
                   value={bankInfo.accountName}
                   onChange={(e) => setBankInfo({ ...bankInfo, accountName: e.target.value })}
                   className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                  placeholder="Md. Nayeem"
+                  placeholder="ACME Corporation"
                 />
               </div>
               <div>
@@ -376,7 +534,7 @@ function InvoiceForm() {
                   value={bankInfo.accountNo}
                   onChange={(e) => setBankInfo({ ...bankInfo, accountNo: e.target.value })}
                   className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                  placeholder="3281570006110"
+                  placeholder="1234567890"
                 />
               </div>
               <div>
@@ -389,7 +547,7 @@ function InvoiceForm() {
                   value={bankInfo.branch}
                   onChange={(e) => setBankInfo({ ...bankInfo, branch: e.target.value })}
                   className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                  placeholder="Bandar Branch, Narayanganj"
+                  placeholder="Downtown Branch"
                 />
               </div>
             </div>
@@ -602,7 +760,7 @@ function InvoiceForm() {
               onChange={(e) => setNotes(e.target.value)}
               rows="4"
               className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-              placeholder="Thank you for partnering with algoOasis. We value your continued trust and collaboration."
+              placeholder="Thank you for your business. We appreciate your trust and partnership."
             />
           </div>
 

@@ -1,28 +1,40 @@
-# algoOasis Billing & Invoice Generator
+# Dynamic Invoice Generator
 
-A modern, frontend-only web application for creating and generating professional billing invoices with client-side PDF export. Built with React, Vite, and Tailwind CSS.
+A modern, fully dynamic web application for creating and generating professional invoices with custom logo upload, client-side PDF export, and pixel-perfect alignment. Built with React, Vite, and Tailwind CSS.
 
 ## 🎯 Features
 
-- ✨ Modern, clean user interface with Tailwind CSS
-- 📝 Dynamic invoice creation form with validation
-- 🧮 Automatic calculations (30-30-40 payment split)
-- 👀 Real-time invoice preview
-- 📄 Professional A4 PDF generation (client-side)
-- 💼 No backend required - fully client-side
-- 🚀 Fast and lightweight
-- 📱 Responsive design
-- 🏢 Configurable company information
-- 🎨 Professional invoice layout with logo support
+- ✨ **Fully Dynamic** - No hardcoded values, completely reusable
+- 🖼️ **Logo Upload** - Upload your company logo, appears in preview and PDF
+- 📝 **Dynamic Invoice Items** - Add, edit, and remove unlimited items
+- 🧮 **Automatic Calculations** - Real-time subtotal, tax, and total calculations
+- 💳 **Payment Schedules** - Optional payment split with paid/unpaid tracking
+- 👀 **Real-time Preview** - See changes instantly before generating PDF
+- 📄 **Perfect PDF Export** - Center-aligned tables, professional formatting
+- 💼 **No Backend Required** - Fully client-side operation
+- 🚀 **Fast and Lightweight** - Built with Vite for optimal performance
+- 📱 **Responsive Design** - Works on desktop, tablet, and mobile
+- 🎨 **Professional Layout** - Clean, modern invoice design
+
+## 🆕 Recent Updates (January 2026)
+
+### Complete Refactoring ✅
+- **Removed all hardcoded data** - Company name, addresses, client details are now all dynamic inputs
+- **Added logo upload feature** - Users can upload custom logos that appear in preview and PDF
+- **Fixed PDF alignment issues** - Switched from html2canvas to jspdf-autotable for perfect table rendering
+- **Made fully reusable** - Anyone can use this without modifying code
+- **Improved UX** - Better form layout, validation, and user feedback
+
+See [REFACTORING_NOTES.md](REFACTORING_NOTES.md) for detailed changes.
 
 ## 🛠️ Tech Stack
 
-- React 18
-- Vite (build tool & dev server)
-- Tailwind CSS
-- React Router DOM
-- jsPDF (client-side PDF generation)
-- html2canvas (HTML to canvas conversion)
+- **React 18** - Modern React with Hooks
+- **Vite 7** - Lightning-fast build tool and dev server
+- **Tailwind CSS 3** - Utility-first CSS framework
+- **React Router DOM 6** - Client-side routing
+- **jsPDF 2.5** - Client-side PDF generation
+- **jspdf-autotable 3.8** - Professional table rendering in PDFs
 
 ## 📁 Project Structure
 
@@ -103,39 +115,51 @@ Open your browser and navigate to `http://localhost:3000`
 
 ## 📋 How to Use
 
-### Step 1: Configure Company Information
-Edit [frontend/src/config/company.js](frontend/src/config/company.js) to set your company details:
-- Company name
-- Address
-- Contact information (mobile, email, website)
-- Banking details
-- Logo path
+### Step 1: Enter Company Information
+- **Upload Logo** (Optional): Click to upload your company logo image
+- Enter company name
+- Add address, mobile, email, and website
+- All fields are editable with placeholder guidance
 
-### Step 2: Fill Client Information
-- Enter client name, company, position, address, phone, and email
-- Required fields: Client Name and Email
+### Step 2: Enter Invoice Details
+- Set invoice number (e.g., INV-001)
+- Select issue date and due date
 
-### Step 3: Add Invoice Items
-- Click "Add Item" to add services/products
-- For each item, provide:
+### Step 3: Add Client Information
+- Enter client name (required)
+- Add company name (optional)
+- Provide phone and address
+- All fields use generic placeholders
+
+### Step 4: Enter Bank Details
+- Bank name
+- Account holder name
+- Account number
+- Branch name
+
+### Step 5: Add Invoice Items
+- Start with one item, click "+ Add Item" for more
+- For each item:
   - Description (required)
-  - Quantity
+  - Quantity (default: 1)
   - Unit price
 - Line totals calculate automatically
-- Remove items using the "Remove" button
+- Remove items with "✕ Remove" button (minimum 1 required)
 
-### Step 4: View Payment Summary
-- Subtotal displays automatically
-- Payment breakdown shows:
-  - Advance Payment: 30%
-  - Mid Development: 30%
-  - Final Payment: 40%
-- Total amount calculates automatically
+### Step 6: Payment Schedule (Optional)
+- Enable payment schedule checkbox
+- Use preset splits (50-50 or 30-30-40) or create custom
+- Mark individual payments as Paid/Unpaid
+- System calculates amount due based on unpaid items
 
-### Step 5: Add Notes (Optional)
-- Add any additional terms, conditions, or notes
+### Step 7: Add Notes (Optional)
+- Custom message, terms, or thank you note
 
-### Step 6: Preview Invoice
+### Step 8: Preview & Download
+- Click "Preview Invoice" to see the final invoice
+- Review all details in the preview
+- Click "📄 Download PDF" to generate and save the invoice
+- PDF will match the preview exactly with perfect alignment
 - Click "Preview Invoice" button
 - Review the professional invoice layout
 - Auto-generated invoice number and date
