@@ -192,24 +192,24 @@ function InvoiceForm() {
   };
 
   return (
-    <div className="min-h-screen py-12 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen py-4 sm:py-8 lg:py-12 px-3 sm:px-4 lg:px-8">
       <div className="max-w-5xl mx-auto">
         {/* Header */}
-        <div className="text-center mb-8">
-          <h1 className="text-4xl font-bold text-gray-900 mb-2">
+        <div className="text-center mb-6 sm:mb-8">
+          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-900 mb-2">
             Invoice Generator
           </h1>
-          <p className="text-gray-600">
+          <p className="text-sm sm:text-base text-gray-600">
             Create professional invoices in seconds
           </p>
         </div>
 
         {/* Form */}
-        <form onSubmit={handleSubmit} className="bg-white rounded-lg shadow-lg p-8">
+        <form onSubmit={handleSubmit} className="bg-white rounded-lg shadow-lg p-4 sm:p-6 lg:p-8">
           {/* Company Information */}
-          <div className="mb-8">
-            <h2 className="text-2xl font-semibold text-gray-800 mb-4 flex items-center">
-              <span className="bg-blue-500 text-white rounded-full w-8 h-8 flex items-center justify-center mr-3 text-sm">1</span>
+          <div className="mb-6 sm:mb-8">
+            <h2 className="text-xl sm:text-2xl font-semibold text-gray-800 mb-3 sm:mb-4 flex items-center">
+              <span className="bg-blue-500 text-white rounded-full w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center mr-2 sm:mr-3 text-xs sm:text-sm">1</span>
               Company Information
             </h2>
             
@@ -229,11 +229,11 @@ function InvoiceForm() {
                     <button
                       type="button"
                       onClick={removeLogo}
-                      className="px-4 py-2 bg-red-500 text-white text-sm rounded-lg hover:bg-red-600 transition"
+                      className="px-4 py-2 min-h-[44px] bg-red-500 text-white text-sm rounded-lg hover:bg-red-600 transition"
                     >
                       Remove Logo
                     </button>
-                    <label className="px-4 py-2 bg-blue-500 text-white text-sm rounded-lg hover:bg-blue-600 transition cursor-pointer text-center">
+                    <label className="px-4 py-2 min-h-[44px] bg-blue-500 text-white text-sm rounded-lg hover:bg-blue-600 transition cursor-pointer text-center flex items-center justify-center">
                       Change Logo
                       <input
                         type="file"
@@ -281,11 +281,11 @@ function InvoiceForm() {
                     <button
                       type="button"
                       onClick={removeCompanyNameImage}
-                      className="px-4 py-2 bg-red-500 text-white text-sm rounded-lg hover:bg-red-600 transition"
+                      className="px-4 py-2 min-h-[44px] bg-red-500 text-white text-sm rounded-lg hover:bg-red-600 transition"
                     >
                       Remove Image
                     </button>
-                    <label className="px-4 py-2 bg-blue-500 text-white text-sm rounded-lg hover:bg-blue-600 transition cursor-pointer text-center">
+                    <label className="px-4 py-2 min-h-[44px] bg-blue-500 text-white text-sm rounded-lg hover:bg-blue-600 transition cursor-pointer text-center flex items-center justify-center">
                       Change Image
                       <input
                         type="file"
@@ -315,9 +315,9 @@ function InvoiceForm() {
               )}
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-sm font-medium text-gray-700 mb-1.5 sm:mb-2">
                   Company Name <span className="text-red-500">*</span>
                 </label>
                 <input
@@ -325,12 +325,12 @@ function InvoiceForm() {
                   required
                   value={companyInfo.name}
                   onChange={(e) => setCompanyInfo({ ...companyInfo, name: e.target.value })}
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  className="w-full px-3 sm:px-4 py-2 sm:py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm sm:text-base"
                   placeholder="ACME Corporation"
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-sm font-medium text-gray-700 mb-1.5 sm:mb-2">
                   Mobile <span className="text-red-500">*</span>
                 </label>
                 <input
@@ -338,12 +338,12 @@ function InvoiceForm() {
                   required
                   value={companyInfo.mobile}
                   onChange={(e) => setCompanyInfo({ ...companyInfo, mobile: e.target.value })}
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  className="w-full px-3 sm:px-4 py-2 sm:py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm sm:text-base"
                   placeholder="+1 234 567 8900"
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-sm font-medium text-gray-700 mb-1.5 sm:mb-2">
                   Address <span className="text-red-500">*</span>
                 </label>
                 <input
@@ -351,12 +351,12 @@ function InvoiceForm() {
                   required
                   value={companyInfo.address}
                   onChange={(e) => setCompanyInfo({ ...companyInfo, address: e.target.value })}
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  className="w-full px-3 sm:px-4 py-2 sm:py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm sm:text-base"
                   placeholder="123 Business St, New York, NY 10001"
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-sm font-medium text-gray-700 mb-1.5 sm:mb-2">
                   Email <span className="text-red-500">*</span>
                 </label>
                 <input
@@ -364,19 +364,19 @@ function InvoiceForm() {
                   required
                   value={companyInfo.email}
                   onChange={(e) => setCompanyInfo({ ...companyInfo, email: e.target.value })}
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  className="w-full px-3 sm:px-4 py-2 sm:py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm sm:text-base"
                   placeholder="contact@acmecorp.com"
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-sm font-medium text-gray-700 mb-1.5 sm:mb-2">
                   Website
                 </label>
                 <input
                   type="url"
                   value={companyInfo.website}
                   onChange={(e) => setCompanyInfo({ ...companyInfo, website: e.target.value })}
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  className="w-full px-3 sm:px-4 py-2 sm:py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm sm:text-base"
                   placeholder="https://www.acmecorp.com"
                 />
               </div>
@@ -384,12 +384,12 @@ function InvoiceForm() {
           </div>
 
           {/* Invoice Information */}
-          <div className="mb-8">
-            <h2 className="text-2xl font-semibold text-gray-800 mb-4 flex items-center">
-              <span className="bg-blue-500 text-white rounded-full w-8 h-8 flex items-center justify-center mr-3 text-sm">2</span>
+          <div className="mb-6 sm:mb-8">
+            <h2 className="text-xl sm:text-2xl font-semibold text-gray-800 mb-3 sm:mb-4 flex items-center">
+              <span className="bg-blue-500 text-white rounded-full w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center mr-2 sm:mr-3 text-xs sm:text-sm">2</span>
               Invoice Details
             </h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
                   Invoice No. <span className="text-red-500">*</span>
@@ -431,12 +431,12 @@ function InvoiceForm() {
           </div>
 
           {/* Client Information */}
-          <div className="mb-8">
-            <h2 className="text-2xl font-semibold text-gray-800 mb-4 flex items-center">
-              <span className="bg-blue-500 text-white rounded-full w-8 h-8 flex items-center justify-center mr-3 text-sm">3</span>
+          <div className="mb-6 sm:mb-8">
+            <h2 className="text-xl sm:text-2xl font-semibold text-gray-800 mb-3 sm:mb-4 flex items-center">
+              <span className="bg-blue-500 text-white rounded-full w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center mr-2 sm:mr-3 text-xs sm:text-sm">3</span>
               Issued To (Client Information)
             </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
                   Client Name <span className="text-red-500">*</span>
@@ -492,12 +492,12 @@ function InvoiceForm() {
           </div>
 
           {/* Bank Information */}
-          <div className="mb-8">
-            <h2 className="text-2xl font-semibold text-gray-800 mb-4 flex items-center">
-              <span className="bg-blue-500 text-white rounded-full w-8 h-8 flex items-center justify-center mr-3 text-sm">4</span>
+          <div className="mb-6 sm:mb-8">
+            <h2 className="text-xl sm:text-2xl font-semibold text-gray-800 mb-3 sm:mb-4 flex items-center">
+              <span className="bg-blue-500 text-white rounded-full w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center mr-2 sm:mr-3 text-xs sm:text-sm">4</span>
               Pay To (Bank Information)
             </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
                   Bank Name <span className="text-red-500">*</span>
@@ -554,22 +554,22 @@ function InvoiceForm() {
           </div>
 
           {/* Invoice Items */}
-          <div className="mb-8">
-            <h2 className="text-2xl font-semibold text-gray-800 mb-4 flex items-center">
-              <span className="bg-blue-500 text-white rounded-full w-8 h-8 flex items-center justify-center mr-3 text-sm">5</span>
+          <div className="mb-6 sm:mb-8">
+            <h2 className="text-xl sm:text-2xl font-semibold text-gray-800 mb-3 sm:mb-4 flex items-center">
+              <span className="bg-blue-500 text-white rounded-full w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center mr-2 sm:mr-3 text-xs sm:text-sm">5</span>
               Invoice Items
             </h2>
             <InvoiceItems items={items} setItems={setItems} />
           </div>
 
           {/* Payment Schedule */}
-          <div className="mb-8">
-            <h2 className="text-2xl font-semibold text-gray-800 mb-4 flex items-center">
-              <span className="bg-blue-500 text-white rounded-full w-8 h-8 flex items-center justify-center mr-3 text-sm">6</span>
+          <div className="mb-6 sm:mb-8">
+            <h2 className="text-xl sm:text-2xl font-semibold text-gray-800 mb-3 sm:mb-4 flex items-center">
+              <span className="bg-blue-500 text-white rounded-full w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center mr-2 sm:mr-3 text-xs sm:text-sm">6</span>
               Payment Schedule (Optional)
             </h2>
-            <div className="bg-gray-50 rounded-lg p-6">
-              <div className="flex gap-3 mb-4">
+            <div className="bg-gray-50 rounded-lg p-3 sm:p-4 lg:p-6">
+              <div className="flex flex-col sm:flex-row gap-2 sm:gap-3 mb-4">
                 <button
                   type="button"
                   onClick={() => {
@@ -579,7 +579,7 @@ function InvoiceForm() {
                       { name: 'FINAL PAYMENT', percentage: 50, isPaid: false }
                     ]);
                   }}
-                  className="px-4 py-2 bg-green-500 text-white text-sm rounded-lg hover:bg-green-600"
+                  className="px-3 sm:px-4 py-2 bg-green-500 text-white text-xs sm:text-sm rounded-lg hover:bg-green-600 transition"
                 >
                   50-50 Split
                 </button>
@@ -593,7 +593,7 @@ function InvoiceForm() {
                       { name: 'FINAL PAYMENT', percentage: 40, isPaid: false }
                     ]);
                   }}
-                  className="px-4 py-2 bg-blue-500 text-white text-sm rounded-lg hover:bg-blue-600"
+                  className="px-3 sm:px-4 py-2 bg-blue-500 text-white text-xs sm:text-sm rounded-lg hover:bg-blue-600 transition"
                 >
                   30-30-40 Split
                 </button>
@@ -604,7 +604,7 @@ function InvoiceForm() {
                   id="usePaymentSchedule"
                   checked={usePaymentSchedule}
                   onChange={(e) => setUsePaymentSchedule(e.target.checked)}
-                  className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500"
+                  className="w-5 h-5 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500"
                 />
                 <label htmlFor="usePaymentSchedule" className="ml-2 text-sm font-medium text-gray-900">
                   Add payment schedule (if unchecked, complete payment will be due)
@@ -614,10 +614,10 @@ function InvoiceForm() {
               {usePaymentSchedule && (
                 <div className="space-y-3">
                   {paymentSchedule.map((payment, index) => (
-                    <div key={index} className="bg-white p-4 rounded-lg border border-gray-200">
-                      <div className="grid grid-cols-12 gap-4 items-end">
-                        <div className="col-span-5">
-                          <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <div key={index} className="bg-white p-3 sm:p-4 rounded-lg border border-gray-200">
+                      <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-4 sm:items-end">
+                        <div className="sm:col-span-5">
+                          <label className="block text-sm font-medium text-gray-700 mb-1.5 sm:mb-2">
                             Payment Name
                           </label>
                           <input
@@ -628,12 +628,12 @@ function InvoiceForm() {
                               newSchedule[index].name = e.target.value;
                               setPaymentSchedule(newSchedule);
                             }}
-                            className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                            className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm sm:text-base"
                             placeholder="ADVANCE PAYMENT"
                           />
                         </div>
-                        <div className="col-span-3">
-                          <label className="block text-sm font-medium text-gray-700 mb-2">
+                        <div className="sm:col-span-3">
+                          <label className="block text-sm font-medium text-gray-700 mb-1.5 sm:mb-2">
                             Percentage (%)
                           </label>
                           <input
@@ -646,14 +646,14 @@ function InvoiceForm() {
                               newSchedule[index].percentage = parseFloat(e.target.value) || 0;
                               setPaymentSchedule(newSchedule);
                             }}
-                            className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                            className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm sm:text-base"
                           />
                         </div>
-                        <div className="col-span-4">
-                          <label className="block text-sm font-medium text-gray-700 mb-2">
+                        <div className="sm:col-span-4">
+                          <label className="block text-sm font-medium text-gray-700 mb-1.5 sm:mb-2">
                             Status
                           </label>
-                          <div className="flex items-center h-10">
+                          <div className="flex items-center sm:h-10">
                             <input
                               type="checkbox"
                               id={`payment-status-${index}`}
@@ -663,7 +663,7 @@ function InvoiceForm() {
                                 newSchedule[index].isPaid = e.target.checked;
                                 setPaymentSchedule(newSchedule);
                               }}
-                              className="w-4 h-4 text-green-600 bg-gray-100 border-gray-300 rounded focus:ring-green-500"
+                              className="w-5 h-5 text-green-600 bg-gray-100 border-gray-300 rounded focus:ring-green-500"
                             />
                             <label htmlFor={`payment-status-${index}`} className="ml-2 text-sm font-medium text-gray-900">
                               {payment.isPaid ? (
@@ -681,7 +681,7 @@ function InvoiceForm() {
                     <button
                       type="button"
                       onClick={() => setPaymentSchedule([...paymentSchedule, { name: '', percentage: 0, isPaid: false }])}
-                      className="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600"
+                      className="px-4 py-2 min-h-[44px] bg-blue-500 text-white rounded-lg hover:bg-blue-600"
                     >
                       + Add Payment
                     </button>
@@ -689,7 +689,7 @@ function InvoiceForm() {
                       <button
                         type="button"
                         onClick={() => setPaymentSchedule(paymentSchedule.slice(0, -1))}
-                        className="px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600"
+                        className="px-4 py-2 min-h-[44px] bg-red-500 text-white rounded-lg hover:bg-red-600"
                       >
                         - Remove Last
                       </button>
@@ -707,7 +707,7 @@ function InvoiceForm() {
           </div>
 
           {/* Totals Summary */}
-          <div className="mb-8 bg-gray-50 rounded-lg p-6">
+          <div className="mb-6 sm:mb-8 bg-gray-50 rounded-lg p-4 sm:p-6">
             <h3 className="text-lg font-semibold text-gray-800 mb-4">Payment Summary</h3>
             <div className="space-y-3">
               <div className="flex justify-between text-gray-700">
@@ -750,25 +750,25 @@ function InvoiceForm() {
           </div>
 
           {/* Notes */}
-          <div className="mb-8">
-            <h2 className="text-2xl font-semibold text-gray-800 mb-4 flex items-center">
-              <span className="bg-blue-500 text-white rounded-full w-8 h-8 flex items-center justify-center mr-3 text-sm">7</span>
+          <div className="mb-6 sm:mb-8">
+            <h2 className="text-xl sm:text-2xl font-semibold text-gray-800 mb-3 sm:mb-4 flex items-center">
+              <span className="bg-blue-500 text-white rounded-full w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center mr-2 sm:mr-3 text-xs sm:text-sm">7</span>
               Additional Notes
             </h2>
             <textarea
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               rows="4"
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              className="w-full px-3 sm:px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm sm:text-base"
               placeholder="Thank you for your business. We appreciate your trust and partnership."
             />
           </div>
 
           {/* Submit Button */}
-          <div className="flex justify-end">
+          <div className="flex justify-stretch sm:justify-end">
             <button
               type="submit"
-              className="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-8 rounded-lg transition duration-200 shadow-lg hover:shadow-xl"
+              className="w-full sm:w-auto min-h-[44px] bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 sm:px-8 rounded-lg transition duration-200 shadow-lg hover:shadow-xl text-sm sm:text-base"
             >
               Preview Invoice →
             </button>
